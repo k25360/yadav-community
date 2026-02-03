@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Yadav Community — Wall</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+      body{background:#f4f7fb}
+      .post-avatar{width:48px;height:48px;border-radius:8px;background:#0d6efd;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700}
+      .card-post{border-radius:10px}
+      .composer{border-radius:10px}
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-white bg-white shadow-sm">
+      <div class="container">
+        <a class="navbar-brand fw-bold text-primary" href="#">Yadav Community</a>
+        <div class="ms-auto d-flex align-items-center">
+          <a class="me-3 text-muted" href="login.html">Login</a>
+          <a class="btn btn-outline-secondary btn-sm" href="login.html">Logout</a>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container my-4">
+      <div class="row gx-4">
+        <div class="col-lg-8">
+          <div class="card p-3 composer mb-4 shadow-sm">
+            <form id="postForm">
+              <div class="d-flex mb-3 gap-3">
+                <div class="post-avatar">Y</div>
+                <div class="flex-grow-1">
+                  <textarea id="postText" class="form-control" rows="3" placeholder="What's on your mind?"></textarea>
+                </div>
+              </div>
+              <div class="d-flex justify-content-between align-items-center">
+                <div class="text-muted small">Share an update with your community</div>
+                <div>
+                  <button type="button" class="btn btn-link btn-sm me-2" onclick="document.getElementById('postText').value=''">Clear</button>
+                  <button type="submit" class="btn btn-primary btn-sm">Post</button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <div id="feed">
+            <div class="card mb-3 card-post shadow-sm">
+              <div class="card-body">
+                <div class="d-flex align-items-start mb-2">
+                  <div class="post-avatar me-3">A</div>
+                  <div>
+                    <div class="fw-semibold">Ansh Yadav <small class="text-muted">· 2h</small></div>
+                    <p class="mb-1">Hello everyone! Jai Yadav Samaj 🙏</p>
+                    <div class="small text-muted">10 likes · 2 comments</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card mb-3 card-post shadow-sm">
+              <div class="card-body">
+                <div class="d-flex align-items-start mb-2">
+                  <div class="post-avatar me-3">R</div>
+                  <div>
+                    <div class="fw-semibold">Riya Kumari <small class="text-muted">· 1d</small></div>
+                    <p class="mb-1">Looking forward to the next community meet-up — any volunteers to help organise?</p>
+                    <div class="small text-muted">25 likes · 4 comments</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="col-lg-4">
+          <div class="card mb-3 shadow-sm">
+            <div class="card-body">
+              <h6 class="mb-2">Upcoming Events</h6>
+              <ul class="list-unstyled small mb-0">
+                <li class="mb-2"><strong>Community Meet</strong><br><span class="text-muted">Mar 15 · 5:00 PM</span></li>
+                <li class="mb-2"><strong>Volunteer Drive</strong><br><span class="text-muted">Apr 02 · 10:00 AM</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card shadow-sm">
+            <div class="card-body">
+              <h6 class="mb-2">About</h6>
+              <p class="small text-muted mb-0">Yadav Community is a friendly place to share updates, events and support local members.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Simple client-side post creation (demo only)
+      document.getElementById('postForm').addEventListener('submit', function(e){
+        e.preventDefault();
+        const text = document.getElementById('postText').value.trim();
+        if(!text) return;
+        const feed = document.getElementById('feed');
+        const card = document.createElement('div');
+        card.className = 'card mb-3 card-post shadow-sm';
+        card.innerHTML = `
+          <div class="card-body">
+            <div class="d-flex align-items-start mb-2">
+              <div class="post-avatar me-3">Y</div>
+              <div>
+                <div class="fw-semibold">You <small class="text-muted">· just now</small></div>
+                <p class="mb-1">${text.replace(/</g,'&lt;')}</p>
+                <div class="small text-muted">0 likes · 0 comments</div>
+              </div>
+            </div>
+          </div>
+        `;
+        feed.prepend(card);
+        document.getElementById('postText').value = '';
+      });
+    </script>
+  </body>
+</html>
